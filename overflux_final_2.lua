@@ -163,6 +163,7 @@ local cfg = {
 		polarbear = false,
 	},
 	antilag = {
+		ramsaver = false,
 		map = false,
 		tokens = false,
 		particles = false,
@@ -340,6 +341,7 @@ local cfg = {
 	},
 	memorymatch = { blacklist = false, basic = false, mega = false, night = false, extreme = false },
 	misc = {
+		mushroomesp = false,
 		autorejoin2 = false,
 		anonymous = false,
 		mobiletoggle = false,
@@ -1440,11 +1442,11 @@ do
 	local vector22 = Vector2.new(450, 280)
 	local vector23 = Vector2.new(450, 280)
 	local vector24 = Vector2.new(450, 280)
-	local color_ = Color3.fromRGB(24, 24, 27)
-	local color_2 = Color3.fromRGB(34, 34, 38)
-	local color_3 = Color3.fromRGB(34, 34, 38)
-	local color_4 = Color3.fromRGB(50, 50, 56)
-	local color_5 = Color3.fromRGB(74, 74, 82)
+	local color_ = Color3.fromRGB(13, 11, 28)
+	local color_2 = Color3.fromRGB(28, 23, 54)
+	local color_3 = Color3.fromRGB(28, 23, 54)
+	local color_4 = Color3.fromRGB(46, 38, 84)
+	local color_5 = Color3.fromRGB(82, 68, 134)
 	local ImageLabel = _G.background and Instance.new("ImageLabel") or Instance.new("Frame")
 	ImageLabel.Name = "Window"
 	ImageLabel.Active = true
@@ -1557,8 +1559,8 @@ do
 			dragState = nil
 		end
 	end))
-	local title = "Overflux by clxwnless"
-	local uicolor = _G.uicolor and _G.uicolor or Color3.fromRGB(10, 132, 255)
+	local title = "Overflux"
+	local uicolor = _G.uicolor and _G.uicolor or Color3.fromRGB(255, 72, 160)
 	local isDesktop = ScreenGui.AbsoluteSize.X >= 850 and ScreenGui.AbsoluteSize.Y >= 500
 
 	;(function()
@@ -1633,7 +1635,7 @@ do
 			tab.BackgroundColor3 = uicolor
 
 			local function update()
-				local color = tab.BackgroundTransparency < 0.9 and uicolor or Color3.fromRGB(142, 142, 150)
+				local color = tab.BackgroundTransparency < 0.9 and uicolor or Color3.fromRGB(150, 140, 192)
 				caption.TextColor3 = color
 				tab.TabIcon.ImageColor3 = color
 			end
@@ -1689,22 +1691,6 @@ do
 		connections:Add("style", ScreenGui.DescendantAdded:Connect(style))
 	end)()
 
-	do
-		local signature = Instance.new("TextLabel")
-		signature.Name = "Signature"
-		signature.BackgroundTransparency = 1
-		signature.AnchorPoint = Vector2.new(0, 1)
-		signature.Position = UDim2.new(0, 10, 1, -8)
-		signature.Size = UDim2.new(0, 220, 0, 18)
-		signature.Font = Enum.Font.GothamBold
-		signature.Text = "Overflux by clxwnless"
-		signature.TextColor3 = uicolor
-		signature.TextSize = 13
-		signature.TextStrokeTransparency = 0.4
-		signature.TextXAlignment = Enum.TextXAlignment.Left
-		signature.Parent = ScreenGui
-	end
-
 	if _G.background then
 		ImageLabel.Image = _G.background
 	end
@@ -1712,12 +1698,17 @@ do
 	isDesktop = _G.desktop or isDesktop
 	local Frame = Instance.new("Frame")
 	Frame.Name = "Bar"
-	Frame.BackgroundColor3 = color_2
+	Frame.BackgroundColor3 = Color3.new(1, 1, 1)
 	Frame.BorderSizePixel = 0
 	Frame.Size = UDim2.new(1, 0, 0, 36)
 	uiParts.bar = Frame
+	do
+		local gradient = Instance.new("UIGradient")
+		gradient.Color = ColorSequence.new(uicolor, Color3.fromRGB(110, 70, 255))
+		gradient.Parent = Frame
+	end
 	local UICorner = Instance.new("UICorner")
-	UICorner.CornerRadius = UDim.new(0, 8)
+	UICorner.CornerRadius = UDim.new(0, 14)
 	UICorner.Parent = Frame
 	local TextLabel = Instance.new("TextLabel")
 	TextLabel.Name = "Title"
@@ -1739,6 +1730,7 @@ do
 	ImageButton.Parent = Frame
 	local Frame2 = Instance.new("Frame")
 	Frame2.BackgroundColor3 = color_2
+	Frame2.BackgroundTransparency = 1
 	Frame2.BorderSizePixel = 0
 	Frame2.Position = UDim2.new(0, 0, 1, -12)
 	Frame2.Size = UDim2.new(1, 0, 0, 12)
@@ -1762,7 +1754,7 @@ do
 	TextButton.TextColor3 = Color3.fromRGB(237, 237, 237)
 	TextButton.TextSize = 11.5
 	TextButton.TextXAlignment = Enum.TextXAlignment.Left
-	TextButton.Size = UDim2.new(1, 0, 0, 32)
+	TextButton.Size = UDim2.new(0.1, -2, 0, 34)
 	TextButton.TextTransparency = 1
 	uiParts.tabbutton = TextButton
 	local UICorner2 = Instance.new("UICorner")
@@ -1786,22 +1778,27 @@ do
 	local Frame4 = Instance.new("Frame")
 	Frame4.Name = "Folder"
 	Frame4.BackgroundColor3 = color_2
-	Frame4.BackgroundTransparency = 0
+	Frame4.BackgroundTransparency = 0.25
 	Frame4.BorderSizePixel = 0
 	Frame4.Size = UDim2.new(1, 0, 0, 23)
 	uiParts.folder = Frame4
 	do
 		local corner = Instance.new("UICorner")
 		corner.Name = "Card"
-		corner.CornerRadius = UDim.new(0, 10)
+		corner.CornerRadius = UDim.new(0, 16)
 		corner.Parent = Frame4
+		local stroke = Instance.new("UIStroke")
+		stroke.Name = "CardStroke"
+		stroke.Color = color_5
+		stroke.Transparency = 0.45
+		stroke.Parent = Frame4
 	end
 	local TextButton2 = Instance.new("TextButton")
 	TextButton2.AutoButtonColor = false
 	TextButton2.BackgroundColor3 = color_3
 	TextButton2.BorderSizePixel = 0
 	TextButton2.Font = Enum.Font.GothamMedium
-	TextButton2.TextColor3 = Color3.fromRGB(225, 225, 230)
+	TextButton2.TextColor3 = Color3.fromRGB(236, 232, 255)
 	TextButton2.TextSize = 13
 	TextButton2.TextXAlignment = Enum.TextXAlignment.Left
 	TextButton2.Size = UDim2.new(1, 0, 0, 23)
@@ -1910,7 +1907,7 @@ do
 		TextLabel3.Position = UDim2.new(1.2, 0, 0, 0)
 		TextLabel3.Size = UDim2.new(0, 20, 0, 20)
 		TextLabel3.Font = Enum.Font.GothamMedium
-		TextLabel3.TextColor3 = Color3.fromRGB(225, 225, 230)
+		TextLabel3.TextColor3 = Color3.fromRGB(236, 232, 255)
 		TextLabel3.TextSize = 13
 		TextLabel3.TextXAlignment = Enum.TextXAlignment.Left
 		TextLabel3.Parent = TextButton3
@@ -1932,9 +1929,9 @@ do
 		TextBox.BorderSizePixel = 0
 		TextBox.Font = Enum.Font.GothamMedium
 		TextBox.MultiLine = false
-		TextBox.PlaceholderColor3 = Color3.fromRGB(225, 225, 230)
+		TextBox.PlaceholderColor3 = Color3.fromRGB(236, 232, 255)
 		TextBox.Text = ""
-		TextBox.TextColor3 = Color3.fromRGB(225, 225, 230)
+		TextBox.TextColor3 = Color3.fromRGB(236, 232, 255)
 		TextBox.TextSize = 13
 		TextBox.TextXAlignment = Enum.TextXAlignment.Left
 		TextBox.Position = UDim2.new(0, 10, 0, 0)
@@ -1954,7 +1951,7 @@ do
 		TextButton3.BackgroundColor3 = color_4
 		TextButton3.BorderSizePixel = 0
 		TextButton3.Font = Enum.Font.GothamMedium
-		TextButton3.TextColor3 = Color3.fromRGB(225, 225, 230)
+		TextButton3.TextColor3 = Color3.fromRGB(236, 232, 255)
 		TextButton3.TextSize = 13
 		TextButton3.TextXAlignment = Enum.TextXAlignment.Left
 		TextButton3.Size = UDim2.new(1, 0, 0, 20)
@@ -2031,7 +2028,7 @@ do
 		TextLabel3.Name = "Title"
 		TextLabel3.BackgroundTransparency = 1
 		TextLabel3.Font = Enum.Font.GothamMedium
-		TextLabel3.TextColor3 = Color3.fromRGB(225, 225, 230)
+		TextLabel3.TextColor3 = Color3.fromRGB(236, 232, 255)
 		TextLabel3.TextSize = 13
 		TextLabel3.TextXAlignment = Enum.TextXAlignment.Center
 		TextLabel3.Position = UDim2.new(0.5, 0, 0.5, -10)
@@ -2042,7 +2039,7 @@ do
 		TextLabel4.BackgroundTransparency = 1
 		TextLabel4.Font = Enum.Font.GothamMedium
 		TextLabel4.Text = "0"
-		TextLabel4.TextColor3 = Color3.fromRGB(225, 225, 230)
+		TextLabel4.TextColor3 = Color3.fromRGB(236, 232, 255)
 		TextLabel4.TextSize = 13
 		TextLabel4.Position = UDim2.new(1, -45, 0.5, -10)
 		TextLabel4.Size = UDim2.new(0, 45, 0, 20)
@@ -2052,7 +2049,7 @@ do
 	do
 		local Frame8 = Instance.new("Frame")
 		Frame8.Name = "Modal"
-		Frame8.BackgroundColor3 = Color3.fromRGB(28, 28, 32)
+		Frame8.BackgroundColor3 = Color3.fromRGB(18, 15, 38)
 		Frame8.BorderSizePixel = 0
 		Frame8.Position = UDim2.new(0.5, -150, 0.05, 0)
 		Frame8.Size = UDim2.new(0, 300, 0.9, 0)
@@ -2404,14 +2401,22 @@ do
 	end
 
 	local UICorner5 = Instance.new("UICorner")
-	UICorner5.CornerRadius = UDim.new(0, 14)
+	UICorner5.CornerRadius = UDim.new(0, 20)
 	UICorner5.Parent = ImageLabel
 
 	do
+		ImageLabel.BackgroundTransparency = 0.08
+		local gradient = Instance.new("UIGradient")
+		gradient.Rotation = 60
+		gradient.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(170, 150, 255))
+		gradient.Parent = ImageLabel
+	end
+
+	do
 		local stroke = Instance.new("UIStroke")
-		stroke.Color = color_5
-		stroke.Transparency = 0.3
-		stroke.Thickness = 1
+		stroke.Color = uicolor
+		stroke.Transparency = 0.4
+		stroke.Thickness = 2
 		stroke.Parent = ImageLabel
 	end
 
@@ -2444,8 +2449,16 @@ do
 	Frame8.BackgroundColor3 = color_2
 	Frame8.BackgroundTransparency = 1
 	Frame8.BorderSizePixel = 0
-	Frame8.Position = UDim2.new(0, 0, 0, 36)
-	Frame8.Size = UDim2.new(0, 56, 1, -36)
+	Frame8.Position = UDim2.new(0, 10, 1, -52)
+	Frame8.Size = UDim2.new(1, -20, 0, 44)
+	do
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = Frame8
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = color_5
+		stroke.Parent = Frame8
+	end
 	Frame8.Parent = ImageLabel
 	local ScrollingFrame = Instance.new("ScrollingFrame")
 	ScrollingFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -2453,12 +2466,14 @@ do
 	ScrollingFrame.BorderSizePixel = 0
 	ScrollingFrame.CanvasSize = UDim2.new()
 	ScrollingFrame.ScrollBarThickness = 0
-	ScrollingFrame.ScrollingDirection = Enum.ScrollingDirection.Y
-	ScrollingFrame.Position = UDim2.new(0, 4, 0, 2)
-	ScrollingFrame.Size = UDim2.new(1, -8, 1, -2)
+	ScrollingFrame.ScrollingDirection = Enum.ScrollingDirection.X
+	ScrollingFrame.AutomaticCanvasSize = Enum.AutomaticSize.None
+	ScrollingFrame.Position = UDim2.new(0, 16, 0, 5)
+	ScrollingFrame.Size = UDim2.new(1, -32, 1, -10)
 	ScrollingFrame.Parent = Frame8
 	local UIListLayout3 = Instance.new("UIListLayout")
 	UIListLayout3.SortOrder = Enum.SortOrder.LayoutOrder
+	UIListLayout3.FillDirection = Enum.FillDirection.Horizontal
 	UIListLayout3.Padding = UDim.new(0, 2)
 	UIListLayout3.Parent = ScrollingFrame
 
@@ -2506,7 +2521,7 @@ do
 	Frame10.Parent = ImageLabel
 	local Frame11 = Instance.new("Frame")
 	Frame11.Name = "Divider"
-	Frame11.BackgroundColor3 = Color3.fromRGB(50, 50, 56)
+	Frame11.BackgroundColor3 = Color3.fromRGB(46, 38, 84)
 	Frame11.BorderSizePixel = 0
 	Frame11.Position = UDim2.new(0, 0, 0, 28)
 	Frame11.Size = UDim2.new(1, 0, 0, 2)
@@ -2571,8 +2586,8 @@ do
 		ScrollingFrame2.ScrollBarImageTransparency = 1
 		ScrollingFrame2.ScrollingDirection = Enum.ScrollingDirection.Y
 		ScrollingFrame2.VerticalScrollBarInset = Enum.ScrollBarInset.None
-		ScrollingFrame2.Position = UDim2.new(0, 62, 0, 42)
-		ScrollingFrame2.Size = UDim2.new(1, -68, 1, -48)
+		ScrollingFrame2.Position = UDim2.new(0, 10, 0, 44)
+		ScrollingFrame2.Size = UDim2.new(1, -20, 1, -102)
 		uiParts[tabName] = ScrollingFrame2
 		local UIPadding3 = Instance.new("UIPadding")
 		UIPadding3.PaddingBottom = UDim.new(0, 5)
@@ -2595,9 +2610,9 @@ do
 			ScrollingFrame3.ScrollBarImageTransparency = 1
 			ScrollingFrame3.ScrollingDirection = Enum.ScrollingDirection.Y
 			ScrollingFrame3.VerticalScrollBarInset = Enum.ScrollBarInset.None
-			ScrollingFrame3.Position = UDim2.new(0.5, 31, 0, 42)
-			ScrollingFrame2.Size = UDim2.new(0.5, -34, 1, -48)
-			ScrollingFrame3.Size = UDim2.new(0.5, -37, 1, -48)
+			ScrollingFrame3.Position = UDim2.new(0.5, 4, 0, 44)
+			ScrollingFrame2.Size = UDim2.new(0.5, -14, 1, -102)
+			ScrollingFrame3.Size = UDim2.new(0.5, -14, 1, -102)
 						local UIPadding4 = Instance.new("UIPadding")
 			UIPadding4.PaddingBottom = UDim.new(0, 5)
 			UIPadding4.Parent = ScrollingFrame3
@@ -3017,7 +3032,7 @@ do
 					TextButton3.BorderSizePixel = 0
 					TextButton3.Font = Enum.Font.GothamMedium
 					TextButton3.Text = isSelected and "   " .. utf8.char(10003) .. selectedIndent .. itemName or indentPrefix .. itemName
-					TextButton3.TextColor3 = Color3.fromRGB(225, 225, 230)
+					TextButton3.TextColor3 = Color3.fromRGB(236, 232, 255)
 					TextButton3.TextSize = 14
 					TextButton3.TextXAlignment = Enum.TextXAlignment.Left
 					TextButton3.Size = UDim2.new(1, 0, 0, 20)
@@ -3474,7 +3489,7 @@ do
 
 					local Frame12 = Instance.new("Frame")
 					Frame12.Name = "Modal"
-					Frame12.BackgroundColor3 = Color3.fromRGB(28, 28, 32)
+					Frame12.BackgroundColor3 = Color3.fromRGB(18, 15, 38)
 					Frame12.BorderSizePixel = 0
 					Frame12.Position = UDim2.new(0.5, -125, 0.125, 0)
 					Frame12.Size = UDim2.new(0, 250, 0.75, 0)
@@ -4102,7 +4117,7 @@ do
 						TextButton3.BorderSizePixel = 0
 						TextButton3.Font = Enum.Font.GothamMedium
 						TextButton3.Text = isSelected and "   " .. utf8.char(10003) .. " " .. optionName or "   " .. optionName
-						TextButton3.TextColor3 = Color3.fromRGB(225, 225, 230)
+						TextButton3.TextColor3 = Color3.fromRGB(236, 232, 255)
 						TextButton3.TextSize = 14
 						TextButton3.TextXAlignment = Enum.TextXAlignment.Left
 						TextButton3.Size = UDim2.new(1, 0, 0, 20)
@@ -4202,7 +4217,7 @@ do
 					TextButton3.BorderSizePixel = 0
 					TextButton3.Font = Enum.Font.GothamMedium
 					TextButton3.Text = isSelected and "   " .. utf8.char(10003) .. " " .. optionName or "   " .. optionName
-					TextButton3.TextColor3 = Color3.fromRGB(225, 225, 230)
+					TextButton3.TextColor3 = Color3.fromRGB(236, 232, 255)
 					TextButton3.TextSize = 14
 					TextButton3.TextXAlignment = Enum.TextXAlignment.Left
 					TextButton3.Size = UDim2.new(1, 0, 0, 20)
@@ -4566,7 +4581,7 @@ do
 					TextButton3.BorderSizePixel = 0
 					TextButton3.Font = Enum.Font.GothamMedium
 					TextButton3.Text = isSelected and "   " .. utf8.char(10003) .. " " .. optionName or "   " .. optionName
-					TextButton3.TextColor3 = Color3.fromRGB(225, 225, 230)
+					TextButton3.TextColor3 = Color3.fromRGB(236, 232, 255)
 					TextButton3.TextSize = 14
 					TextButton3.TextXAlignment = Enum.TextXAlignment.Left
 					TextButton3.Size = UDim2.new(1, 0, 0, 20)
@@ -4941,7 +4956,7 @@ do
 				TextButton3.BorderSizePixel = 0
 				TextButton3.Font = Enum.Font.GothamMedium
 				TextButton3.Text = "   " .. optionName
-				TextButton3.TextColor3 = Color3.fromRGB(225, 225, 230)
+				TextButton3.TextColor3 = Color3.fromRGB(236, 232, 255)
 				TextButton3.TextSize = 14
 				TextButton3.TextXAlignment = Enum.TextXAlignment.Left
 				TextButton3.Size = UDim2.new(1, 0, 0, 20)
@@ -51649,6 +51664,92 @@ Content-Disposition: form-data; name="file[0]"; filename="image.png"
 		end
 
 		collectTarget = function(options)
+			-- duped smile tokens go first: stand under one for 1.3 s to collect it
+			if (cfg.autofarm.farmdupedtokens or options and options.dupedtokensquest) and (function()
+				state.smileys = state.smileys or setmetatable({}, { __mode = "k" })
+
+				local function isSmiley(object)
+					return (object:IsA("Decal") or object:IsA("Texture")) and string.find(object.Texture, "5877939956", 1, true) ~= nil
+				end
+
+				local function tokenPart(token)
+					local objects = token:GetDescendants()
+					table.insert(objects, token)
+
+					for _, object in ipairs(objects) do
+						if isSmiley(object) then
+							if token:IsA("BasePart") then
+								return token
+							end
+
+							return object.Parent:IsA("BasePart") and object.Parent or token:FindFirstChildWhichIsA("BasePart", true)
+						end
+					end
+
+					return nil
+				end
+
+				local function flatDistance(a, b)
+					return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude
+				end
+
+				local origin = getRootPart().Position
+				local field = getFieldAt(origin)
+				local bestToken, bestPart, bestDistance = nil, nil, math.huge
+
+				for _, parent in ipairs({ workspace, workspace.CurrentCamera }) do
+					local folder = parent:FindFirstChild("DupedTokens")
+
+					for _, token in ipairs(folder and folder:GetChildren() or {}) do
+						local entry = state.smileys[token]
+						local part = (not entry or not entry.done) and tokenPart(token)
+
+						if part then
+							if not entry then
+								entry = { seen = os.clock() }
+								state.smileys[token] = entry
+							end
+
+							local distance = flatDistance(part.Position, origin)
+
+							if os.clock() - entry.seen >= cfg.autofarm.smileytime and distance < bestDistance and distance < 150 and getFieldAt(part.Position - Vector3.new(0, 10, 0)) == field then
+								bestToken, bestPart, bestDistance = token, part, distance
+							end
+						end
+					end
+				end
+
+				if not bestToken then
+					return false
+				end
+
+				local deadline = os.clock() + 4 + bestDistance / math.max(getHumanoid().WalkSpeed, 16)
+				local standing = nil
+
+				while bestToken.Parent and bestPart.Parent and os.clock() < deadline and getHumanoid().Health > 0 do
+					local position = getRootPart().Position
+					local goal = Vector3.new(bestPart.Position.X, position.Y, bestPart.Position.Z)
+					getHumanoid():MoveTo(goal)
+
+					if flatDistance(position, goal) < 3 then
+						standing = standing or os.clock()
+
+						if os.clock() - standing >= 1.4 then
+							break
+						end
+					else
+						standing = nil
+					end
+
+					RunService.Heartbeat:Wait()
+				end
+
+				state.smileys[bestToken].done = true
+				return true
+			end)() then
+				return true
+			end
+
 			local targetKind, targetObject = pickTarget(options)
 			if targetKind == "Token" then
 				return collectToken(targetObject)
@@ -64283,6 +64384,14 @@ do
 							local lastErrorAt = 0
 							while RunService.Heartbeat:Wait() do
 								if not state.stop then
+									-- ask the server to dig directly, in case the game's local collector does nothing
+									local events = ReplicatedStorage:FindFirstChild("Events")
+									local collect = events and events:FindFirstChild("ToolCollect")
+
+									if collect then
+										collect:FireServer()
+									end
+
 									local ok, err = pcall(secureCall, gameApi.LocalCollect)
 									if not ok and os.clock() - lastErrorAt >= 10 then
 										lastErrorAt = os.clock()
@@ -66806,8 +66915,7 @@ more accurate dodging]],
 						ui.Notify("Config", "Config not found")
 					else
 						writefile("atlas-" .. localPlayer.Name .. ".json", config2 .. ".json")
-						task.wait(0.1)
-						-- External script reload disabled
+						ui.Notify("Config", "Saved. Rejoin and run the script\nagain to apply " .. config2)
 					end
 				end, 86)
 
